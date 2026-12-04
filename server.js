@@ -8,7 +8,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const GENIUS_API_KEY = 'ZnCg0UUxaFJErhIyyrhPw11MEU2gppGnFP4sJ6acWicAFzpXCU4ad9iEaUG0dRPV';
+const GENIUS_API_KEY = process.env.GENIUS_API_KEY;
+if (!GENIUS_API_KEY) {
+  console.error('Missing required GENIUS_API_KEY environment variable.');
+  process.exit(1);
+}
 
 // Search for song
 app.get('/search', async (req, res) => {
